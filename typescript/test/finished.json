@@ -1,0 +1,181 @@
+{
+ "underlying": "NIFTY",
+ "opening_capital": {
+  "paise": 10000000
+ },
+ "disclosure": "Modelled.",
+ "coverage": {
+  "derived_lot_symbols": [
+   "note"
+  ]
+ },
+ "costs": {
+  "fees_paise": 12000,
+  "slippage_paise": 0
+ },
+ "trade_stats": {
+  "round_trips": {
+   "count": 3
+  },
+  "open_at_window_end": {
+   "round_trips": 0
+  },
+  "reconciliation": {
+   "net_pnl_paise": 68000
+  }
+ },
+ "sessions": [
+  {
+   "date": "2026-10-05",
+   "equity_paise": 10096000
+  },
+  {
+   "date": "2026-10-06",
+   "equity_paise": 10042000
+  },
+  {
+   "date": "2026-10-07",
+   "equity_paise": 10068000
+  }
+ ],
+ "trades": [
+  {
+   "seq": 1,
+   "date": "2026-10-05",
+   "kind": "deposit",
+   "lots": 0,
+   "qty": 0,
+   "price": "0.00",
+   "cash": "100000.00"
+  },
+  {
+   "kind": "open",
+   "date": "2026-10-05",
+   "at": "09:20",
+   "contract": "NIFTY|2026-10-13|22600.00|CE",
+   "qty": -65,
+   "price": "100.00",
+   "cash": "6500.00",
+   "volume": 1,
+   "open_interest": 2,
+   "iv": 0.1,
+   "forward": 22600.5
+  },
+  {
+   "kind": "fee",
+   "date": "2026-10-05",
+   "qty": 0,
+   "price": "0.00",
+   "cash": "-20.00"
+  },
+  {
+   "kind": "close",
+   "date": "2026-10-05",
+   "at": "15:15",
+   "contract": "NIFTY|2026-10-13|22600.00|CE",
+   "qty": 65,
+   "price": "84.62",
+   "cash": "-5500.00",
+   "reason": "clock_exit",
+   "max_favourable_paise": 100,
+   "max_adverse_paise": -200,
+   "volume": 1,
+   "open_interest": 2,
+   "iv": 0.1,
+   "forward": 22600.5
+  },
+  {
+   "kind": "fee",
+   "date": "2026-10-05",
+   "qty": 0,
+   "price": "0.00",
+   "cash": "-20.00"
+  },
+  {
+   "kind": "open",
+   "date": "2026-10-06",
+   "at": "09:20",
+   "contract": "NIFTY|2026-10-13|22600.00|CE",
+   "qty": -65,
+   "price": "100.00",
+   "cash": "6500.00",
+   "volume": 1,
+   "open_interest": 2,
+   "iv": 0.1,
+   "forward": 22600.5
+  },
+  {
+   "kind": "fee",
+   "date": "2026-10-06",
+   "qty": 0,
+   "price": "0.00",
+   "cash": "-20.00"
+  },
+  {
+   "kind": "close",
+   "date": "2026-10-06",
+   "at": "15:15",
+   "contract": "NIFTY|2026-10-13|22600.00|CE",
+   "qty": 65,
+   "price": "107.69",
+   "cash": "-7000.00",
+   "reason": "clock_exit",
+   "max_favourable_paise": 100,
+   "max_adverse_paise": -200,
+   "volume": 1,
+   "open_interest": 2,
+   "iv": 0.1,
+   "forward": 22600.5
+  },
+  {
+   "kind": "fee",
+   "date": "2026-10-06",
+   "qty": 0,
+   "price": "0.00",
+   "cash": "-20.00"
+  },
+  {
+   "kind": "open",
+   "date": "2026-10-07",
+   "at": "09:20",
+   "contract": "NIFTY|2026-10-13|22600.00|CE",
+   "qty": -65,
+   "price": "100.00",
+   "cash": "6500.00",
+   "volume": 1,
+   "open_interest": 2,
+   "iv": 0.1,
+   "forward": 22600.5
+  },
+  {
+   "kind": "fee",
+   "date": "2026-10-07",
+   "qty": 0,
+   "price": "0.00",
+   "cash": "-20.00"
+  },
+  {
+   "kind": "close",
+   "date": "2026-10-07",
+   "at": "15:15",
+   "contract": "NIFTY|2026-10-13|22600.00|CE",
+   "qty": 65,
+   "price": "95.38",
+   "cash": "-6200.00",
+   "reason": "clock_exit",
+   "max_favourable_paise": 100,
+   "max_adverse_paise": -200,
+   "volume": 1,
+   "open_interest": 2,
+   "iv": 0.1,
+   "forward": 22600.5
+  },
+  {
+   "kind": "fee",
+   "date": "2026-10-07",
+   "qty": 0,
+   "price": "0.00",
+   "cash": "-20.00"
+  }
+ ]
+}

@@ -1,0 +1,1427 @@
+{
+ "straddle": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "spec": {
+   "legs": [
+    {
+     "side": "sell",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    },
+    {
+     "side": "sell",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:20",
+    "exit_at_or_after": "15:15",
+    "fill": "bar_open",
+    "stop_loss_pct": 25
+   }
+  },
+  "from": "2025-11-03",
+  "to": "2026-10-30"
+ },
+ "exits": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "opening_capital_rupees": 500000,
+  "spec": {
+   "legs": [
+    {
+     "side": "sell",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    },
+    {
+     "side": "sell",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:20",
+    "entry_at_or_before": "09:30",
+    "exit_at_or_after": "15:00",
+    "fill": "bar_open",
+    "stop_loss_points": 30,
+    "target_rr": 2,
+    "trail_stop": true,
+    "stop_to_cost": true,
+    "reentry_after_stop": 2,
+    "reentry_strike": "reselect",
+    "reentry_until": "13:00",
+    "max_loss_rupees": 5000,
+    "take_profit_rupees": 8000,
+    "profit_lock": {
+     "activate_at_rupees": 2000,
+     "lock_rupees": 1000,
+     "trail_step_rupees": 500,
+     "trail_lock_rupees": 250
+    }
+   },
+   "entry": {
+    "weekdays": [
+     "mon",
+     "tue"
+    ]
+   },
+   "slippage": {
+    "pct": 0.5
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "combined_premium": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "spec": {
+   "legs": [
+    {
+     "side": "sell",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    },
+    {
+     "side": "sell",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:20",
+    "exit_at_or_after": "15:15",
+    "fill": "bar_close",
+    "combined_premium": {
+     "stop_pct": 20,
+     "target_pct": 40
+    }
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "reentry_at_cost": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "spec": {
+   "legs": [
+    {
+     "side": "sell",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    },
+    {
+     "side": "sell",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:20",
+    "exit_at_or_after": "15:15",
+    "fill": "bar_open",
+    "stop_loss_pct": 25,
+    "reentry_at_cost": 2
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "crossover": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "spec": {
+   "legs": [
+    {
+     "side": "buy",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": -1
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:30",
+    "entry_at_or_before": "14:00",
+    "exit_at_or_after": "15:00",
+    "fill": "bar_open",
+    "entry_when": {
+     "all": [
+      {
+       "left": {
+        "indicator": "ema",
+        "params": {
+         "period": 9
+        },
+        "timeframe": "5m"
+       },
+       "op": "crosses_above",
+       "right": {
+        "indicator": "ema",
+        "params": {
+         "period": 21
+        },
+        "timeframe": "5m"
+       }
+      },
+      {
+       "left": {
+        "indicator": "rsi",
+        "params": {
+         "period": 14
+        },
+        "timeframe": "5m"
+       },
+       "op": "lt",
+       "right": {
+        "const": 70
+       }
+      },
+      {
+       "left": {
+        "price": "close",
+        "timeframe": "5m"
+       },
+       "op": "gt",
+       "right": {
+        "level": "opening_range_high",
+        "minutes": 15
+       }
+      }
+     ]
+    },
+    "exit_when": {
+     "any": [
+      {
+       "left": {
+        "indicator": "supertrend",
+        "params": {
+         "period": 10,
+         "multiplier": 3
+        },
+        "output": "direction",
+        "timeframe": "5m"
+       },
+       "op": "lt",
+       "right": {
+        "const": 0
+       }
+      },
+      {
+       "left": {
+        "price": "close",
+        "timeframe": "5m"
+       },
+       "op": "lt",
+       "right": {
+        "position": "signal_bar_low"
+       }
+      }
+     ]
+    },
+    "max_entries_per_session": 2
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "arithmetic": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "spec": {
+   "legs": [
+    {
+     "side": "buy",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "moneyness": 1
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:30",
+    "exit_at_or_after": "15:00",
+    "fill": "bar_open",
+    "entry_when": {
+     "all": [
+      {
+       "left": {
+        "price": "close",
+        "timeframe": "15m"
+       },
+       "op": "lt",
+       "right": {
+        "sub": [
+         {
+          "indicator": "ema",
+          "params": {
+           "period": 20
+          },
+          "timeframe": "15m"
+         },
+         {
+          "mul": [
+           {
+            "indicator": "atr",
+            "params": {
+             "period": 14
+            },
+            "timeframe": "15m"
+           },
+           {
+            "const": 1.5
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "not": {
+        "left": {
+         "pct_diff": [
+          {
+           "price": "close",
+           "timeframe": "15m"
+          },
+          {
+           "level": "day_high"
+          }
+         ]
+        },
+        "op": "gt",
+        "right": {
+         "const": -0.1
+        }
+       }
+      },
+      {
+       "left": {
+        "abs": {
+         "sub": [
+          {
+           "price": "close",
+           "timeframe": "15m"
+          },
+          {
+           "price": "open",
+           "timeframe": "15m"
+          }
+         ]
+        }
+       },
+       "op": "gt",
+       "right": {
+        "const": 5
+       }
+      },
+      {
+       "left": {
+        "ratio": [
+         {
+          "price": "high",
+          "timeframe": "15m"
+         },
+         {
+          "price": "low",
+          "timeframe": "15m"
+         }
+        ]
+       },
+       "op": "gt",
+       "right": {
+        "const": 1
+       }
+      }
+     ]
+    }
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "indicators": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "spec": {
+   "legs": [
+    {
+     "side": "buy",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:30",
+    "exit_at_or_after": "15:00",
+    "fill": "bar_open",
+    "entry_when": {
+     "any": [
+      {
+       "all": [
+        {
+         "left": {
+          "indicator": "macd",
+          "params": {
+           "fast": 12,
+           "slow": 26,
+           "signal": 9
+          },
+          "output": "histogram",
+          "timeframe": "5m"
+         },
+         "op": "gt",
+         "right": {
+          "const": 0
+         }
+        },
+        {
+         "left": {
+          "indicator": "bollinger",
+          "params": {
+           "period": 20,
+           "stddev": 2
+          },
+          "output": "upper",
+          "timeframe": "5m"
+         },
+         "op": "gt",
+         "right": {
+          "price": "close",
+          "timeframe": "5m"
+         }
+        },
+        {
+         "left": {
+          "indicator": "adx",
+          "params": {
+           "period": 14
+          },
+          "output": "adx",
+          "timeframe": "5m"
+         },
+         "op": "gt",
+         "right": {
+          "const": 20
+         }
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "left": {
+          "indicator": "donchian",
+          "params": {
+           "period": 20
+          },
+          "output": "upper",
+          "timeframe": "5m",
+          "bars_ago": 1
+         },
+         "op": "lt",
+         "right": {
+          "price": "close",
+          "timeframe": "5m"
+         }
+        },
+        {
+         "left": {
+          "indicator": "sma",
+          "params": {
+           "period": 20
+          },
+          "timeframe": "15m"
+         },
+         "op": "lt",
+         "right": {
+          "price": "close",
+          "timeframe": "5m",
+          "offset_pct": 0.1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "pattern_and_capture": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "spec": {
+   "legs": [
+    {
+     "side": "buy",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:30",
+    "exit_at_or_after": "15:00",
+    "fill": "bar_open",
+    "entry_when": {
+     "all": [
+      {
+       "pattern": "green",
+       "timeframe": "5m"
+      },
+      {
+       "not": {
+        "pattern": "doji",
+        "timeframe": "5m",
+        "params": {
+         "max_body_pct": 10
+        }
+       }
+      },
+      {
+       "left": {
+        "price": "close",
+        "timeframe": "5m"
+       },
+       "op": "gt",
+       "right": {
+        "captured": "high",
+        "at": "09:30",
+        "timeframe": "5m"
+       }
+      }
+     ]
+    },
+    "exit_when": {
+     "left": {
+      "price": "close",
+      "timeframe": "5m"
+     },
+     "op": "lt",
+     "right": {
+      "captured": "low",
+      "entry_bar": true,
+      "timeframe": "5m"
+     }
+    }
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "alert_candle": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "spec": {
+   "legs": [
+    {
+     "side": "buy",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:30",
+    "exit_at_or_after": "15:00",
+    "fill": "bar_open",
+    "entry_when": {
+     "left": {
+      "price": "close",
+      "timeframe": "1m"
+     },
+     "op": "lt",
+     "right": {
+      "captured": "low",
+      "when_last": {
+       "left": {
+        "price": "low",
+        "timeframe": "5m"
+       },
+       "op": "gt",
+       "right": {
+        "indicator": "ema",
+        "params": {
+         "period": 5
+        },
+        "timeframe": "5m"
+       }
+      },
+      "within_bars": 1,
+      "timeframe": "5m"
+     }
+    }
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "premium_rules": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "spec": {
+   "legs": [
+    {
+     "side": "sell",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    },
+    {
+     "side": "sell",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:30",
+    "exit_at_or_after": "15:00",
+    "fill": "bar_open",
+    "entry_when": {
+     "left": {
+      "price": "close",
+      "timeframe": "1m",
+      "of": "combined_premium"
+     },
+     "op": "crosses_below",
+     "right": {
+      "indicator": "vwap",
+      "timeframe": "1m",
+      "of": "combined_premium"
+     }
+    }
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "session_gate": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "spec": {
+   "legs": [
+    {
+     "side": "sell",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "offset_pct_of_spot": 1.5
+     }
+    },
+    {
+     "side": "sell",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "offset_pct_of_spot": 1.5
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:20",
+    "exit_at_or_after": "15:15",
+    "fill": "bar_open",
+    "stop_loss_pct": 50
+   },
+   "entry": {
+    "dte_at_most": 2
+   },
+   "filters": {
+    "session_when": {
+     "all": [
+      {
+       "left": {
+        "level": "vix_prev_close"
+       },
+       "op": "gt",
+       "right": {
+        "const": 11
+       }
+      },
+      {
+       "left": {
+        "level": "gap_pct"
+       },
+       "op": "lt",
+       "right": {
+        "const": 1
+       }
+      },
+      {
+       "left": {
+        "level": "pcr_oi",
+        "atm_strikes": 10
+       },
+       "op": "gt",
+       "right": {
+        "const": 0.5
+       }
+      }
+     ]
+    },
+    "events": [
+     {
+      "skip": "rbi_policy"
+     },
+     {
+      "skip": "holiday",
+      "days_before": 1
+     }
+    ]
+   },
+   "dte_basis": "trading"
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "strikes": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "spec": {
+   "legs": [
+    {
+     "side": "sell",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "premium": {
+       "target": 50,
+       "pick": "nearest"
+      }
+     }
+    },
+    {
+     "side": "sell",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "delta": {
+       "target": 0.2,
+       "pick": "nearest"
+      }
+     }
+    },
+    {
+     "side": "buy",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "expected_move": {
+       "k": 1.5,
+       "vol": "vix",
+       "horizon_days": 7
+      }
+     }
+    },
+    {
+     "side": "buy",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "offset_pct_of_spot": 2,
+      "round": "otm"
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:20",
+    "exit_at_or_after": "15:15",
+    "fill": "bar_open"
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "risk_sizing": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "opening_capital_rupees": 1000000,
+  "spec": {
+   "legs": [
+    {
+     "side": "buy",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:20",
+    "exit_at_or_after": "15:15",
+    "fill": "bar_open",
+    "stop_loss_pct": 30,
+    "partial_exit": [
+     {
+      "fraction": 0.5,
+      "target_rr": 1,
+      "stop_to_cost": true
+     }
+    ]
+   },
+   "sizing": {
+    "mode": "risk_pct",
+    "value": 1
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "sides": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "spec": {
+   "sides": [
+    {
+     "name": "up",
+     "legs": [
+      {
+       "side": "buy",
+       "type": "call",
+       "lots": 1,
+       "strike": {
+        "moneyness": 0
+       }
+      }
+     ],
+     "entry_when": {
+      "left": {
+       "price": "close",
+       "timeframe": "1m"
+      },
+      "op": "crosses_above",
+      "right": {
+       "level": "opening_range_high",
+       "minutes": 60
+      }
+     }
+    },
+    {
+     "name": "down",
+     "legs": [
+      {
+       "side": "buy",
+       "type": "put",
+       "lots": 1,
+       "strike": {
+        "moneyness": 0
+       }
+      }
+     ],
+     "entry_when": {
+      "left": {
+       "price": "close",
+       "timeframe": "1m"
+      },
+      "op": "crosses_below",
+      "right": {
+       "level": "opening_range_low",
+       "minutes": 60
+      }
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "10:16",
+    "exit_at_or_after": "15:15",
+    "fill": "bar_open",
+    "stop_loss_pct": 30
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "index_future": {
+  "underlying": "NIFTY",
+  "instrument": "FUTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "M1",
+  "intraday_source": "contract",
+  "spec": {
+   "legs": [
+    {
+     "side": "buy",
+     "type": "future",
+     "lots": 1
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:30",
+    "exit_at_or_after": "15:15",
+    "fill": "bar_open",
+    "entry_when": {
+     "all": [
+      {
+       "left": {
+        "price": "close",
+        "timeframe": "5m"
+       },
+       "op": "gt",
+       "right": {
+        "indicator": "vwap",
+        "timeframe": "5m"
+       }
+      },
+      {
+       "left": {
+        "indicator": "volume",
+        "timeframe": "5m"
+       },
+       "op": "gt",
+       "right": {
+        "indicator": "volume_sma",
+        "params": {
+         "period": 20
+        },
+        "timeframe": "5m"
+       }
+      }
+     ]
+    },
+    "stop_loss_points": 40,
+    "underlying_exit": {
+     "direction": "up",
+     "target": {
+      "points": 100
+     }
+    }
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "overnight": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W2",
+  "intraday_source": "contract",
+  "spec": {
+   "legs": [
+    {
+     "side": "buy",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "15:15",
+    "fill": "bar_open",
+    "carry": {
+     "exit_at": "09:20"
+    }
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "stock_option": {
+  "underlying": "RELIANCE",
+  "instrument": "OPTSTK",
+  "granularity": "intraday",
+  "intraday_expiry": "M1",
+  "spec": {
+   "legs": [
+    {
+     "side": "sell",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    },
+    {
+     "side": "sell",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:30",
+    "exit_at_or_after": "15:00",
+    "fill": "bar_open"
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "banknifty_monthly": {
+  "underlying": "BANKNIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "M1",
+  "spec": {
+   "legs": [
+    {
+     "side": "sell",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    },
+    {
+     "side": "sell",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:20",
+    "exit_at_or_after": "15:15",
+    "fill": "bar_open"
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ },
+ "weekly_condor": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "daily",
+  "expiry_series": {
+   "cycle": "weekly"
+  },
+  "spec": {
+   "legs": [
+    {
+     "side": "sell",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "offset_pct_of_spot": 2.0
+     }
+    },
+    {
+     "side": "sell",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "offset_pct_of_spot": 2.0
+     }
+    },
+    {
+     "side": "buy",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "offset_pct_of_spot": 4.0
+     }
+    },
+    {
+     "side": "buy",
+     "type": "put",
+     "lots": 1,
+     "strike": {
+      "offset_pct_of_spot": 4.0
+     }
+    }
+   ],
+   "entry": {
+    "dte_at_most": 6
+   },
+   "exit": {
+    "dte_at_most": 1,
+    "mtm": {
+     "stop_rupees": 5000,
+     "target_rupees": 4000
+    }
+   }
+  },
+  "from": "2025-11-03",
+  "to": "2026-10-30"
+ },
+ "daily_signal": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "daily",
+  "expiry_series": {
+   "cycle": "monthly"
+  },
+  "spec": {
+   "legs": [
+    {
+     "side": "buy",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "entry": {
+    "when": {
+     "left": {
+      "price": "close",
+      "timeframe": "1d"
+     },
+     "op": "gt",
+     "right": {
+      "indicator": "sma",
+      "params": {
+       "period": 50
+      },
+      "timeframe": "1d"
+     }
+    }
+   },
+   "exit": {
+    "when": {
+     "left": {
+      "price": "close",
+      "timeframe": "1d"
+     },
+     "op": "lt",
+     "right": {
+      "indicator": "sma",
+      "params": {
+       "period": 20
+      },
+      "timeframe": "1d"
+     }
+    }
+   }
+  },
+  "from": "2025-11-03",
+  "to": "2026-10-30"
+ },
+ "covered_call": {
+  "underlying": "NIFTY",
+  "instrument": "FUTIDX",
+  "granularity": "daily",
+  "expiry_series": {
+   "cycle": "monthly"
+  },
+  "spec": {
+   "legs": [
+    {
+     "side": "buy",
+     "type": "future",
+     "lots": 1
+    },
+    {
+     "side": "sell",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "offset_pct_of_spot": 2.0
+     }
+    }
+   ]
+  },
+  "from": "2025-11-03",
+  "to": "2026-10-30"
+ },
+ "swing_stock": {
+  "underlying": "TCS",
+  "instrument": "EQ",
+  "opening_capital_rupees": 1000000,
+  "spec": {
+   "legs": [
+    {
+     "side": "buy",
+     "type": "equity",
+     "capital_pct": 100
+    }
+   ],
+   "entry": {
+    "when": {
+     "left": {
+      "indicator": "ema",
+      "params": {
+       "period": 20
+      },
+      "timeframe": "1d"
+     },
+     "op": "crosses_above",
+     "right": {
+      "indicator": "ema",
+      "params": {
+       "period": 50
+      },
+      "timeframe": "1d"
+     }
+    }
+   },
+   "exit": {
+    "when": {
+     "left": {
+      "price": "close",
+      "timeframe": "1d"
+     },
+     "op": "lt",
+     "right": {
+      "indicator": "ema",
+      "params": {
+       "period": 50
+      },
+      "timeframe": "1d"
+     }
+    },
+    "stop_loss_pct": 8
+   }
+  },
+  "from": "2025-11-03",
+  "to": "2026-10-30"
+ },
+ "week_chart_stock": {
+  "underlying": "INFY",
+  "instrument": "EQ",
+  "opening_capital_rupees": 1000000,
+  "spec": {
+   "legs": [
+    {
+     "side": "buy",
+     "type": "equity",
+     "quantity": 10
+    }
+   ],
+   "entry": {
+    "when": {
+     "left": {
+      "indicator": "supertrend",
+      "params": {
+       "period": 10,
+       "multiplier": 3
+      },
+      "output": "direction",
+      "timeframe": "1w"
+     },
+     "op": "gt",
+     "right": {
+      "const": 0
+     }
+    }
+   },
+   "exit": {
+    "when": {
+     "left": {
+      "indicator": "supertrend",
+      "params": {
+       "period": 10,
+       "multiplier": 3
+      },
+      "output": "direction",
+      "timeframe": "1w"
+     },
+     "op": "lt",
+     "right": {
+      "const": 0
+     }
+    }
+   }
+  },
+  "from": "2024-01-01",
+  "to": "2026-10-30"
+ },
+ "weights": {
+  "underlying": "BASKET",
+  "instrument": "EQ",
+  "opening_capital_rupees": 1000000,
+  "spec": {
+   "basket": {
+    "stocks": [
+     {
+      "symbol": "TCS",
+      "weight_pct": 40
+     },
+     {
+      "symbol": "INFY",
+      "weight_pct": 30
+     },
+     {
+      "symbol": "RELIANCE",
+      "weight_pct": 30
+     }
+    ],
+    "rebalance": "quarterly"
+   },
+   "slippage": {
+    "pct": 0.1
+   }
+  },
+  "from": "2025-11-03",
+  "to": "2026-10-30"
+ },
+ "index_members": {
+  "underlying": "BASKET",
+  "instrument": "EQ",
+  "opening_capital_rupees": 1000000,
+  "spec": {
+   "basket": {
+    "index": "NIFTY BANK",
+    "rebalance": "monthly",
+    "weighting": "equal_held",
+    "market_when": {
+     "left": {
+      "price": "close",
+      "timeframe": "1d"
+     },
+     "op": "gt",
+     "right": {
+      "indicator": "ema",
+      "params": {
+       "period": 100
+      },
+      "timeframe": "1d"
+     }
+    }
+   },
+   "entry": {
+    "when": {
+     "left": {
+      "price": "close",
+      "timeframe": "1d"
+     },
+     "op": "gt",
+     "right": {
+      "indicator": "sma",
+      "params": {
+       "period": 50
+      },
+      "timeframe": "1d"
+     }
+    }
+   },
+   "exit": {
+    "when": {
+     "left": {
+      "price": "close",
+      "timeframe": "1d"
+     },
+     "op": "lt",
+     "right": {
+      "indicator": "sma",
+      "params": {
+       "period": 50
+      },
+      "timeframe": "1d"
+     }
+    }
+   }
+  },
+  "from": "2025-11-03",
+  "to": "2026-10-30"
+ },
+ "any_indicator_name": {
+  "underlying": "NIFTY",
+  "instrument": "OPTIDX",
+  "granularity": "intraday",
+  "intraday_expiry": "W1",
+  "spec": {
+   "legs": [
+    {
+     "side": "buy",
+     "type": "call",
+     "lots": 1,
+     "strike": {
+      "moneyness": 0
+     }
+    }
+   ],
+   "bar": {
+    "entry_at_or_after": "09:30",
+    "exit_at_or_after": "15:00",
+    "fill": "bar_open",
+    "entry_when": {
+     "left": {
+      "indicator": "rsi",
+      "params": {
+       "period": 7
+      },
+      "timeframe": "5m"
+     },
+     "op": "gt",
+     "right": {
+      "const": 60
+     }
+    }
+   }
+  },
+  "from": "2026-10-05",
+  "to": "2026-10-16"
+ }
+}

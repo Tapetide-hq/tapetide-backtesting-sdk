@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tapetide-backtesting-sdk"
+dynamic = ["version"]
+description = "Backtest Indian options, futures and stocks in a few lines of Python. Lot sizes, expiries and fees are included."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Tapetide", email = "support@tapetide.com" }]
+keywords = ["backtesting", "options", "nifty", "banknifty", "nse", "algo-trading", "indian-stock-market"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial :: Investment",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pandas = ["pandas>=2"]
+
+[project.urls]
+Homepage = "https://tapetide.com/backtest"
+Documentation = "https://github.com/Tapetide-hq/tapetide-backtesting-sdk/blob/main/python/README.md"
+Source = "https://github.com/Tapetide-hq/tapetide-backtesting-sdk"
+Issues = "https://github.com/Tapetide-hq/tapetide-backtesting-sdk/issues"
+
+[dependency-groups]
+dev = ["pandas>=2", "pytest>=8", "ruff>=0.8", "mypy>=1.13", "pandas-stubs"]
+
+[tool.hatch.version]
+path = "src/tapetide_backtesting_sdk/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tapetide_backtesting_sdk"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls Tapetide; needs TAPETIDE_TOKEN"]
+addopts = "-m 'not live'"
