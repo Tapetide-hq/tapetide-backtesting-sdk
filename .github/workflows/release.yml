@@ -1,0 +1,47 @@
+name: Release
+
+# Publishes both packages when a GitHub release is published. No password or token is stored:
+# PyPI and npm trust this workflow in this repository.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+      - run: test "v$(sed -n 's/^__version__ = "\(.*\)"/\1/p' python/src/tapetide_backtesting_sdk/_version.py)" = "$TAG"
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+      - run: uv run pytest && uv build
+        working-directory: python
+      - run: uv publish --trusted-publishing always
+        working-directory: python
+
+  typescript:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: oven-sh/setup-bun@v2
+      - run: test "v$(node -p 'require("./typescript/package.json").version')" = "$TAG"
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+      - run: bun install --frozen-lockfile && bun test
+        working-directory: typescript
+      - run: npm publish
+        working-directory: typescript
